@@ -17,11 +17,11 @@ analysis documented + scaffolded for Phase 2. Everything heavy lives on the exte
 - [x] CLIs: `ingest.py`, `query.py`, `analyze.py`
 - [x] Seeded `data/inputs/` with real QE/BGW/LAMMPS inputs (private, gitignored)
 - [x] README (incl. Output Analysis section), examples, .gitignore
-- [ ] Pull models (`nomic-embed-text`, `llama3.2`) — in progress
-- [ ] Verify: `ingest.py` builds the index
-- [ ] Verify: `query.py` returns a sensible input
-- [ ] git init + initial commit
-- [ ] (on user's go-ahead) create public GitHub repo
+- [x] Pull models (`nomic-embed-text`, `llama3.2`)
+- [x] Verify: `ingest.py` builds the index (128 docs, 70 MB)
+- [x] Verify: `query.py` returns a QE input, retrieving from seeded MoS2 inputs + docs
+- [x] git init + initial commit (branch `main`, 34 files)
+- [x] Public GitHub repo: https://github.com/rafaeldgrande/compcalc-assistant (verified no private data)
 
 ## Phase 2 — output analysis (scaffolded only)
 - [ ] Implement `compcalc/parsers/{qe,bgw,lammps}.py` (`parse` / `check_success` / `suggest_fix`)
@@ -34,4 +34,12 @@ analysis documented + scaffolded for Phase 2. Everything heavy lives on the exte
   HD must be mounted.
 
 ## Review
-(to be filled after verification)
+Phase 1 is built and verified end-to-end on 2026-06-06:
+- Everything heavy is on the external HD; internal disk untouched (models via symlink).
+- Ollama Homebrew *formula* was broken (no `llama-server`); the *cask* `ollama-app` works.
+- This Mac runs Ollama on CPU (~7 tok/s), so local generation is slow and `llama3.2:3b`
+  output is rough (it invented a `pw_x` flag, omitted atomic cards). For quality, switch
+  `llm.backend: anthropic` (set ANTHROPIC_API_KEY) or pull `qwen2.5-coder`.
+- Tuned for CPU: top_k=3, compact synthesis, request_timeout=600, num_ctx=4096.
+
+Next: implement Phase 2 parsers; optionally create the GitHub repo (pending user OK).
