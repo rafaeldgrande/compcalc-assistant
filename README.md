@@ -72,23 +72,18 @@ data/docs (manuals)   data/inputs (your past .in/.inp)   data/notes   extra_dirs
 
 ---
 
-## ⚠️ Storage layout (this machine)
+## Storage layout (this machine)
 
-The internal disk is nearly full, so **everything heavy lives on the external HD**
-(`/Volumes/HD_WORK`):
+The project lives on the internal disk:
 
 ```
-/Volumes/HD_WORK/assistent_LLM/
+~/assistent_LLM/
 ├── env/                  # conda environment (all Python deps)
-├── ollama_models/        # Ollama models  (~/.ollama/models is symlinked here)
 └── compcalc-assistant/   # this repo + index_store/ + data/
 ```
 
-`~/.ollama/models` is a symlink into `ollama_models/`, so the Ollama server stores models
-on the external HD regardless of how it's launched. `activate.sh` also exports
-`OLLAMA_MODELS`, `HF_HOME`, and `XDG_CACHE_HOME` to the external HD.
-
-> The external HD must be mounted to use the assistant.
+Ollama models use the default `~/.ollama/models` location (internal). ~4 GB total
+footprint (≈3 GB models + ≈0.9 GB env). No external drive required.
 
 ---
 
@@ -97,22 +92,22 @@ on the external HD regardless of how it's launched. `activate.sh` also exports
 Already provisioned on this machine. To reproduce elsewhere:
 
 ```bash
-# 1. Environment (kept off a small internal disk)
-conda create --prefix /Volumes/HD_WORK/assistent_LLM/env python=3.11 -y
-conda activate /Volumes/HD_WORK/assistent_LLM/env
+# 1. Environment
+conda create --prefix ~/assistent_LLM/env python=3.11 -y
+conda activate ~/assistent_LLM/env
 pip install -r requirements.txt
 
-# 2. Ollama + models (models land on the external HD via the symlink)
-brew install ollama
-ollama serve &                 # leave running
+# 2. Ollama + models
+brew install --cask ollama-app   # the Homebrew *formula* lacks the inference binary
+ollama serve &                   # leave running
 ollama pull nomic-embed-text
-ollama pull llama3.2           # or qwen2.5-coder for stronger input generation
+ollama pull llama3.2             # or qwen2.5-coder for stronger input generation
 ```
 
 Day to day:
 
 ```bash
-source activate.sh             # activates env + points caches at the external HD
+source activate.sh             # activates the conda env
 ollama serve &                 # if not already running
 ```
 
