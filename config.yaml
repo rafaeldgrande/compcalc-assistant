@@ -1,0 +1,43 @@
+# CompCalc Assistant configuration.
+# Paths are resolved relative to this file's directory unless absolute.
+# Copy to config.local.yaml (gitignored) to override without touching the tracked file.
+
+llm:
+  backend: ollama          # ollama | anthropic
+  ollama:
+    model: llama3.2        # try qwen2.5-coder for stronger input generation
+    base_url: http://localhost:11434
+    request_timeout: 600   # CPU inference on this machine is slow (~7 tok/s)
+    num_ctx: 4096          # context window actually allocated by Ollama
+    context_window: 4096
+  anthropic:
+    model: claude-sonnet-4-6
+    # API key is read from the ANTHROPIC_API_KEY environment variable
+
+embeddings:
+  backend: ollama
+  model: nomic-embed-text   # small, runs in Ollama — avoids pulling torch/HF
+  base_url: http://localhost:11434
+
+data:
+  docs_dir: ./data/docs
+  inputs_dir: ./data/inputs
+  notes_dir: ./data/notes
+  # Extra read-only directories to ingest (not copied into the repo).
+  extra_dirs:
+    - /Users/rdelgrande/work/packages/Doc-7.5   # Quantum ESPRESSO documentation
+  # Glob patterns to skip during ingestion (images, OS junk, etc.).
+  exclude:
+    - "*.png"
+    - "*.jpg"
+    - "*.gif"
+    - "*.sty"
+    - ".DS_Store"
+
+index:
+  persist_dir: ./index_store
+  collection: compcalc
+
+retrieval:
+  top_k: 3              # fewer chunks -> fewer/shorter LLM calls (matters on CPU)
+  response_mode: compact   # pack context into as few LLM calls as possible

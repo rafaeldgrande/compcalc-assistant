@@ -1,0 +1,16 @@
+# Core RAG stack
+llama-index>=0.11
+llama-index-llms-ollama
+llama-index-embeddings-ollama
+llama-index-vector-stores-chroma
+chromadb
+
+# Optional Claude API backend (set llm.backend: anthropic in config.yaml)
+llama-index-llms-anthropic
+
+# Document loading + parsing
+pypdf
+pyyaml
+
+# Materials-science output parsing (Phase 2) — reuse ASE where possible
+ase

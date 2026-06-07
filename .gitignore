@@ -1,0 +1,28 @@
+# --- Private research data: never publish the user's calculations ---
+# Ignore all data contents but keep the folder structure (.gitkeep files).
+data/**
+!data/
+!data/**/
+!data/**/.gitkeep
+
+# Persistent vector index
+index_store/
+
+# Environments, models, caches (these live on the external HD)
+env/
+ollama_models/
+hf_cache/
+xdg_cache/
+
+# Local config / secrets
+config.local.yaml
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
